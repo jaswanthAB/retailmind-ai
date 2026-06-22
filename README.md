@@ -1,121 +1,171 @@
-# 🧠 RetailMind AI — Retail & Finance Intelligence Co-Pilot
+<div align="center">
 
-> **A production-grade AI analytics platform for retail & finance teams.**
-> Upload your sales/inventory/transaction CSVs, ask questions in plain English, and get instant AI-powered insights, forecasts, and anomaly alerts.
+<img src="https://img.shields.io/badge/RetailMind_AI-Intelligence_Co--Pilot-7c3aed?style=for-the-badge&logo=sparkles&logoColor=white" alt="RetailMind AI" />
 
-![RetailMind AI](https://img.shields.io/badge/Stack-Next.js%2015%20%7C%20FastAPI%20%7C%20DuckDB%20%7C%20Groq-6172f3?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue?style=for-the-badge&logo=typescript)
+<br/>
+<br/>
+
+<img src="https://img.shields.io/badge/Next.js_15-black?style=flat-square&logo=next.js" />
+<img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" />
+<img src="https://img.shields.io/badge/DuckDB-FFC107?style=flat-square&logo=duckdb&logoColor=black" />
+<img src="https://img.shields.io/badge/Groq_LLaMA_3.3--70B-F55036?style=flat-square&logo=meta&logoColor=white" />
+<img src="https://img.shields.io/badge/Polars-CD792C?style=flat-square&logo=polars&logoColor=white" />
+<img src="https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white" />
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
+<img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" />
+
+<br/>
+<br/>
+
+# RetailMind AI
+
+### AI-powered Retail & Finance Intelligence Platform
+
+*Upload your data. Ask questions in plain English. Get instant insights, forecasts, and anomaly alerts.*
+
+</div>
 
 ---
 
-## ✨ Features
+## What is this?
 
-| Feature | Description | Tech |
-|---|---|---|
-| **AI Co-Pilot** | Natural language → SQL → insight via LLM | Groq Llama 3.3-70B · LangChain · Text-to-SQL |
-| **RAG Pipeline** | Semantic search over business data | ChromaDB · HuggingFace Embeddings |
-| **Data Pipeline** | CSV ingestion with auto schema detection & cleaning | Polars · DuckDB |
-| **Demand Forecasting** | 30-day revenue forecast with confidence bands | Holt-Winters · statsmodels |
-| **Anomaly Detection** | Flags suspicious transactions automatically | Isolation Forest · scikit-learn |
-| **Customer Segmentation** | RFM-based Champions / Loyal / At Risk / Lost | DuckDB SQL · ML scoring |
-| **P&L Dashboard** | Gross profit, COGS, margin by category & period | DuckDB OLAP aggregations |
-| **Inventory Risk** | Reorder alerts for products below safety stock | DuckDB JOIN analytics |
-| **Real-time Charts** | Interactive area, bar, pie, and forecast charts | Recharts |
+RetailMind AI is a full-stack intelligence platform built for retail and finance teams. It combines a high-performance data engineering pipeline with a conversational AI layer — so non-technical users can query their own data just by typing a question.
+
+Built as a **Forward Deployed Engineer portfolio project** to showcase the full spectrum of FDE skills: data engineering, AI/ML integration, full-stack development, and rapid prototyping.
 
 ---
 
-## 🏗️ Architecture
+## Features
+
+<table>
+<tr>
+<td width="50%">
+
+**AI Co-Pilot**
+Natural language to SQL to insight. Ask anything about your data and get a human-readable answer backed by actual query results.
+
+</td>
+<td width="50%">
+
+**Demand Forecasting**
+30-day revenue forecasts using Holt-Winters exponential smoothing with 85-115% confidence bands.
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+**Anomaly Detection**
+Isolation Forest ML model automatically flags suspicious transactions without any labelled training data.
+
+</td>
+<td width="50%">
+
+**Customer Segmentation**
+RFM analysis (Recency, Frequency, Monetary) segments customers into Champions, Loyal, At Risk, and Lost.
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+**P&L Dashboard**
+Weekly, monthly, and quarterly profit and loss breakdowns with gross margin by category.
+
+</td>
+<td width="50%">
+
+**Inventory Risk**
+Real-time alerts for products approaching or below reorder point with sell-through rate tracking.
+
+</td>
+</tr>
+</table>
+
+---
+
+## Architecture
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                     FRONTEND (Next.js 15)                │
-│  App Router · TypeScript · Tailwind · shadcn/ui          │
-│  React Query · Recharts · Zustand · Framer Motion        │
-└───────────────────────┬─────────────────────────────────┘
-                        │ REST API
-┌───────────────────────▼─────────────────────────────────┐
-│                    BACKEND (FastAPI)                     │
-│                                                          │
-│   ┌──────────────┐  ┌──────────────┐  ┌──────────────┐ │
-│   │ Data Router  │  │  Analytics   │  │  AI Router   │ │
-│   │  /api/data   │  │   Router     │  │  /api/ai     │ │
-│   └──────┬───────┘  └──────┬───────┘  └──────┬───────┘ │
-│          │                  │                  │         │
-│   ┌──────▼───────┐  ┌──────▼───────┐  ┌──────▼───────┐ │
-│   │   Polars     │  │   DuckDB     │  │  LangChain   │ │
-│   │  ETL Pipeline│  │ OLAP Engine  │  │  RAG + Agent │ │
-│   └──────────────┘  └──────────────┘  └──────┬───────┘ │
-│                                               │         │
-│   ┌──────────────────────┐  ┌────────────────▼───────┐ │
-│   │   scikit-learn       │  │  Groq API              │ │
-│   │  Isolation Forest    │  │  Llama 3.3-70B         │ │
-│   │  Holt-Winters        │  │  (free tier)           │ │
-│   └──────────────────────┘  └────────────────────────┘ │
-└─────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────┐
+│                    Next.js 15 Frontend                        │
+│         App Router · TypeScript · Tailwind CSS                │
+│         TanStack Query · Recharts · Glass morphism UI         │
+└─────────────────────────┬────────────────────────────────────┘
+                          │ REST / JSON
+┌─────────────────────────▼────────────────────────────────────┐
+│                    FastAPI Backend                            │
+│                                                              │
+│  ┌─────────────┐   ┌──────────────┐   ┌──────────────────┐  │
+│  │ Data Router │   │  Analytics   │   │    AI Router     │  │
+│  │  /api/data  │   │   Router     │   │    /api/ai       │  │
+│  └──────┬──────┘   └──────┬───────┘   └────────┬─────────┘  │
+│         │                 │                     │            │
+│  ┌──────▼──────┐   ┌──────▼───────┐   ┌────────▼─────────┐  │
+│  │   Polars    │   │    DuckDB    │   │    LangChain     │  │
+│  │  ETL + Clean│   │ OLAP Engine  │   │  Text-to-SQL     │  │
+│  └─────────────┘   └──────────────┘   │  ChromaDB RAG    │  │
+│                                       └────────┬─────────┘  │
+│  ┌────────────────────────┐           ┌────────▼─────────┐  │
+│  │     scikit-learn       │           │   Groq Cloud     │  │
+│  │  Isolation Forest      │           │  LLaMA 3.3-70B   │  │
+│  │  Holt-Winters          │           │  (free tier)     │  │
+│  └────────────────────────┘           └──────────────────┘  │
+└──────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 🛠️ Tech Stack
-
-### Frontend
-| Layer | Technology | Why |
-|---|---|---|
-| Framework | **Next.js 15** (App Router) | Server components, streaming, Turbopack |
-| Language | **TypeScript 5.7** | End-to-end type safety |
-| Styling | **Tailwind CSS + shadcn/ui** | #1 UI stack in 2025-26 |
-| Charts | **Recharts** | Composable, responsive data viz |
-| Data fetching | **TanStack React Query v5** | Cache, loading, error states |
-| Animation | **Framer Motion** | Polished micro-interactions |
-| State | **Zustand** | Lightweight global state |
+## Tech Stack
 
 ### Backend
-| Layer | Technology | Why |
+| | Technology | Purpose |
 |---|---|---|
-| API | **FastAPI** | Async, typed, auto OpenAPI docs |
-| Data processing | **Polars** | 10-50× faster than Pandas |
-| Analytics DB | **DuckDB** | In-process OLAP — SQL over DataFrames |
-| LLM | **Groq + Llama 3.3-70B** | Fastest inference, free tier |
-| RAG | **LangChain + ChromaDB** | Industry-standard RAG pipeline |
-| Embeddings | **HuggingFace sentence-transformers** | Free, local, no API cost |
-| Forecasting | **statsmodels (Holt-Winters)** | Production-grade time-series |
-| Anomaly detection | **scikit-learn Isolation Forest** | Unsupervised, no labels needed |
+| API | **FastAPI** | Async REST API with auto-generated OpenAPI docs |
+| Data processing | **Polars** | Lightning-fast ETL — 10-50x faster than Pandas |
+| Analytics DB | **DuckDB** | In-process OLAP engine for SQL over DataFrames |
+| LLM | **Groq + LLaMA 3.3-70B** | Fastest open-source inference, free tier |
+| Orchestration | **LangChain** | Text-to-SQL chain + RAG pipeline |
+| Vector store | **ChromaDB** | Semantic search over business summaries |
+| Embeddings | **HuggingFace sentence-transformers** | Local embeddings, zero API cost |
+| Forecasting | **statsmodels** | Holt-Winters exponential smoothing |
+| Anomaly detection | **scikit-learn** | Isolation Forest, unsupervised |
 
-### Infrastructure (all free)
-| Service | Use |
-|---|---|
-| **Vercel** | Frontend hosting (free tier) |
-| **Railway** | Backend hosting (free tier) |
-| **Groq** | LLM inference (free tier) |
+### Frontend
+| | Technology | Purpose |
+|---|---|---|
+| Framework | **Next.js 15** (App Router) | React Server Components + Turbopack |
+| Language | **TypeScript** | End-to-end type safety |
+| Styling | **Tailwind CSS** | Utility-first with glass morphism design |
+| Charts | **Recharts** | Composable, responsive data visualisation |
+| Data fetching | **TanStack React Query v5** | Caching, background refetch, loading states |
 
 ---
 
-## 🚀 Quick Start
+## Getting Started
 
 ### Prerequisites
 - Python 3.12+
 - Node.js 20+
-- [Groq API key](https://console.groq.com) (free)
+- [Groq API key](https://console.groq.com) — free
 
-### 1. Clone
+### 1. Clone the repo
 ```bash
-git clone https://github.com/YOUR_USERNAME/retailmind-ai.git
+git clone https://github.com/jaswanthAB/retailmind-ai.git
 cd retailmind-ai
 ```
 
-### 2. Backend
+### 2. Start the backend
 ```bash
 cd backend
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env
-# Add your GROQ_API_KEY to .env
+# Open .env and add your GROQ_API_KEY
+export GROQ_API_KEY=your_key_here
 uvicorn main:app --reload --port 8000
 ```
 
-### 3. Frontend
+### 3. Start the frontend
 ```bash
 cd frontend
 npm install
@@ -124,111 +174,73 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000)
 
-### 4. (Optional) Docker
-```bash
-cp backend/.env.example .env
-# Add GROQ_API_KEY to .env
-docker-compose up --build
-```
+---
+
+## Try it out
+
+Upload the sample CSVs from the `outputs/` folder via the Upload Data page, then try these AI questions:
+
+- *"What is the total revenue?"*
+- *"Which product has the highest profit margin?"*
+- *"Are there any suspicious transactions?"*
+- *"Which region generates the most revenue?"*
+- *"Show me sales by category"*
 
 ---
 
-## 📊 Sample Data
-
-The `/backend/sample_data/` folder contains CSV files you can upload immediately:
-- `sales_sample.csv` — 500 rows of retail sales
-- `inventory_sample.csv` — 100 SKUs with stock levels
-- `transactions_sample.csv` — 200 financial transactions (includes injected anomalies)
-
-Upload via the **Upload Data** page or via API:
-```bash
-curl -X POST http://localhost:8000/api/data/upload/sales \
-  -F "file=@sample_data/sales_sample.csv"
-```
-
----
-
-## 🤖 AI Co-Pilot Examples
-
-Ask the AI in natural language:
-
-> *"What were our top 5 products by revenue last month?"*
-> → Generates SQL → Queries DuckDB → Returns data + insight
-
-> *"Why did revenue drop in March?"*
-> → Investigates trends → Compares periods → Explains root cause
-
-> *"Which customer segment should we focus our marketing on?"*
-> → RFM analysis → Segment breakdown → Actionable recommendation
-
-> *"Are there any suspicious transactions I should investigate?"*
-> → Isolation Forest results → Ranked by severity → Context provided
-
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 retailmind-ai/
 ├── backend/
-│   ├── main.py                  # FastAPI app + lifespan
+│   ├── main.py                  # FastAPI app entry point
 │   ├── routers/
 │   │   ├── data.py              # CSV upload + ETL endpoints
-│   │   ├── analytics.py         # KPIs, trends, forecasting
-│   │   ├── finance.py           # P&L, margins, cohort
-│   │   └── ai_chat.py           # LLM chat + RAG endpoints
+│   │   ├── analytics.py         # KPIs, forecasting, segmentation
+│   │   ├── finance.py           # P&L, margins, cohort revenue
+│   │   └── ai_chat.py           # AI chat + RAG endpoints
 │   ├── services/
-│   │   ├── db.py                # DuckDB init + connection
+│   │   ├── db.py                # DuckDB initialisation
 │   │   ├── pipeline.py          # Polars ETL pipeline
 │   │   ├── rag.py               # LangChain + Groq + ChromaDB
-│   │   └── forecasting.py       # ML forecasting + anomaly detection
-│   ├── requirements.txt
-│   └── Dockerfile
-├── frontend/
-│   ├── app/
-│   │   ├── page.tsx             # Dashboard
-│   │   ├── upload/page.tsx      # CSV upload UI
-│   │   ├── analytics/page.tsx   # Forecasting + segments
-│   │   ├── finance/page.tsx     # P&L + margins
-│   │   ├── anomalies/page.tsx   # Anomaly detection
-│   │   ├── inventory/page.tsx   # Inventory risk
-│   │   └── ai-chat/page.tsx     # AI Co-Pilot chat
-│   ├── components/
-│   │   ├── layout/              # Sidebar, PageHeader
-│   │   └── dashboard/           # KPICards, Charts, TopProducts
-│   ├── lib/
-│   │   ├── api.ts               # Axios API client
-│   │   ├── types.ts             # TypeScript types
-│   │   └── utils.ts             # cn(), fmt helpers
-│   └── Dockerfile
-├── docker-compose.yml
-└── README.md
+│   │   └── forecasting.py       # Holt-Winters + Isolation Forest
+│   └── requirements.txt
+└── frontend/
+    ├── app/
+    │   ├── page.tsx             # Dashboard + hero
+    │   ├── upload/              # CSV upload with drag & drop
+    │   ├── analytics/           # Forecasting + customer segments
+    │   ├── finance/             # P&L + margin analysis
+    │   ├── anomalies/           # Anomaly detection results
+    │   ├── inventory/           # Inventory risk tracker
+    │   └── ai-chat/             # AI Co-Pilot interface
+    ├── components/
+    └── lib/                     # API client, types, utils
 ```
 
 ---
 
-## 🔑 FDE Skills Demonstrated
+## FDE Skills Demonstrated
 
-This project was built to showcase **Forward Deployed Engineer** skills:
+This project is purpose-built to demonstrate the core skills of a **Forward Deployed Engineer**:
 
-- ✅ **Full-stack engineering** — Next.js 15 + FastAPI end-to-end
-- ✅ **Data engineering** — Polars ETL pipeline + DuckDB OLAP
-- ✅ **AI/ML integration** — LLM (Groq), RAG (ChromaDB), ML (scikit-learn)
-- ✅ **Rapid prototyping** — Production-quality app built in one session
-- ✅ **Customer-facing UI** — Polished dark-mode dashboard
-- ✅ **Systems design** — Scalable architecture with clean separation
-- ✅ **API design** — RESTful FastAPI with typed Pydantic models
-- ✅ **Containerisation** — Docker + docker-compose for one-command deploy
-- ✅ **Text-to-SQL** — Natural language → DuckDB SQL via LangChain
-- ✅ **Time-series forecasting** — Holt-Winters + confidence intervals
-- ✅ **Anomaly detection** — Isolation Forest on transaction streams
+- **Data Engineering** — Polars ETL pipeline with schema validation, type casting, deduplication, and DuckDB OLAP loading
+- **AI/ML Integration** — LLM orchestration (LangChain), RAG pipeline (ChromaDB), time-series forecasting (Holt-Winters), anomaly detection (Isolation Forest)
+- **Full-Stack Development** — Next.js 15 App Router frontend with FastAPI backend, fully typed end-to-end
+- **Text-to-SQL** — Natural language question to DuckDB SQL query via Groq LLaMA 3.3-70B
+- **API Design** — RESTful FastAPI with Pydantic models, rate limiting, input validation, and CORS
+- **Security** — No hardcoded secrets, SQL injection prevention, destructive query blocking, file validation
+- **Rapid Prototyping** — Production-quality application built end-to-end at speed
+- **Customer-facing UI** — Polished glass morphism dark UI with animations, typewriter AI responses, and live charts
 
 ---
 
-## 📄 License
+## License
 
 MIT — free to use, fork, and build on.
 
 ---
 
-<p align="center">Built with ❤️ as a Forward Deployed Engineer portfolio project</p>
+<div align="center">
+  <sub>Built by <a href="https://github.com/jaswanthAB">Jaswanth Aalla Balaji</a></sub>
+</div>
